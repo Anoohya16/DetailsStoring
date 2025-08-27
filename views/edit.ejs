@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Participant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="notes-application">
+      <header>
+        <h1>Edit Participant</h1>
+      </header>
+
+      <form action="/update" method="POST">
+        <input type="hidden" name="id" value="<%= participant._id %>" />
+
+        <label>Name:</label>
+        <input type="text" class= "input" name="name" value="<%= participant.name %>" required><br>
+
+        <label>Course:</label>
+        <input type="text" class= "input" name="course" value="<%= participant.course %>" required><br>
+
+        <label>About:</label>
+        <textarea name="about" class= "input"  rows="4" required><%= participant.about %></textarea><br>
+
+        <button type="submit" class="add-note-btn">
+          <i class="fa-solid fa-check"></i> Update Participant
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

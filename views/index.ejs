@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes Application</title>
+  <link rel="stylesheet" href="/style.css" />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+</head>
+<body>
+  <div class="container">
+    <div class="notes-application">
+      <header>
+        <img src="/notes-icon.png" alt="notes-img">
+        <h1>Participants Record</h1>
+      </header>
+
+      <button class="add-note-btn" id="js-add-btn">
+        <i class="fa-solid fa-pen"></i>
+        Add Student Data
+      </button>
+
+      <main>
+        <div class="form-container">
+            <form action="/add" method="POST" style="margin: 20px 0;">
+              <label>Name:  </label>
+              <input type="text" class="input" name="name" required><br>
+
+              <label>Course:  </label>
+              <input type="text" class="input" name="course" required><br>
+
+              <label>About and Achievments</label>
+              <textarea class="form-about-input" name="about" rows="4" required></textarea><br>
+
+              <button type="submit" class="add-note-btn">
+                <i class="fa-solid fa-pen"></i> Submit Participant
+              </button>
+            </form>
+        </div>
+        <div class="display-cont">
+        <% participants.forEach((p) => { %>
+            <div class="note" >
+              <label>Name:</label>
+              <input type="text" id="name-input" value="<%= p.name %>" disabled>
+
+              <label>Course:</label>
+              <input type="text" id="course-input"value="<%= p.course %>" disabled>
+
+              <p class="para">About the participant:</p>
+              <textarea class="about-input" disabled rows="8"><%= p.about %></textarea>
+
+              <div class="button-cont">
+                <form action="/delete" method="POST">
+                  <input type="hidden" name="id" value="<%= p._id %>">
+                  <button type="submit" class="delete-btn">Delete</button>
+                </form>
+                <form action="/edit" method="POST">
+                  <input type="hidden" name="id" value="<%= p._id %>">
+                  <button type="submit" class="edit-btn">Edit</button>
+                </form>
+              </div>
+    </div>
+  </div>
+<% }) %>
+</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
